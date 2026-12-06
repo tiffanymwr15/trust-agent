@@ -1,22 +1,23 @@
 # trust-agent
 
-Runtime AI usage monitoring for GRC engineering. Assesses AI prompts and outputs for data exposure, scores risk, maps violations to compliance frameworks, routes alerts, and generates audit-ready reports.
+Batch review of LLM prompts and outputs for GRC engineering. `python run_batch.py sample_data/events.json` runs a JSON file through detection, weighted scoring, and framework mapping, then writes a JSON report under `reports/`. It reviews a file. It is not a live monitor, and it does not send alerts.
 
 ## What it does
 
-Given a stream of AI usage events (prompt, output, user, timestamp, token count), trust-agent runs each event through a five-step pipeline:
+Point `run_batch.py` at a JSON file of AI usage events (prompt, output, user, timestamp, token count). Each event goes through four steps:
 
 1. **Analyze** the prompt and output for sensitive data (PII, credentials, proprietary, internal, public)
 2. **Classify** risk using weighted factors (data sensitivity, policy relevance, frequency, user role)
 3. **Check policy** with deterministic regex rules (SSN, credit cards, API keys, passwords, connection strings, off-hours usage, bulk data extraction)
-4. **Map compliance** against GDPR, SOC2, ISO 27001, and NIST AI RMF
-5. **Route alerts** by severity (immediate, within 1 hour, daily, weekly, monthly) and produce structured reports
+4. **Map compliance** against GDPR, SOC2, ISO 27001, and NIST AI RMF, then write the JSON report
+
+If a prompt starts with an Aperture session wrapper (`Session for user <email>: ...`), `tools/policy_engine.py` strips that prefix before the regex scan so the wrapper email is not treated as PII.
 
 ## Why this exists
 
-Most GRC engineering focuses on infrastructure controls: cloud posture, IAM, network, drift. AI usage is the emerging gap. Policies exist on paper, but there is no runtime observation of how people actually use LLMs and no feedback loop when they leak secrets, paste customer PII, or exfiltrate data through a chat UI.
+Most GRC engineering focuses on infrastructure controls: cloud posture, IAM, network, drift. LLM policies often sit in a document while prompts and outputs go unreviewed.
 
-trust-agent is the application-layer counterpart to the rest of this portfolio. It fills the gap between policy documents and enforcement.
+trust-agent reviews a file of those events and writes a report a reviewer can open. It does not watch a live session, and it does not enforce a policy on its own.
 
 ## Architecture
 
@@ -170,55 +171,22 @@ Extend by adding entries to `context/compliance_maps.yaml`. No code change requi
 
 ## How it fits with the rest of grc-portfolio
 
-trust-agent is designed to feed the existing portfolio scripts, not replace them.
-
-| Upstream output | Downstream portfolio tool |
-|---|---|
-| Per-event violations | `ai_risk_register.py` (convert manual entries to live) |
-| Compliance-mapped findings | `evidence_logger.py` (audit trail) |
-| Severity-routed alerts | `grc_alerter.py` (replace stub sink) |
-| Batch reports | `grc_dashboard.py`, `compliance_report.py` |
-| Framework references | `control_mapper.py` (eventual unification target) |
+trust-agent is a separate batch pipeline. It does not call the 14 lesson scripts in `grc-portfolio`, and those scripts do not call it. The JSON file under `reports/` is the artifact a reviewer can open.
 
 ## Where AI governance fits more broadly
 
-trust-agent is one layer in a three-part AI governance stack:
+These are separate projects. They are not one deployed loop.
 
-1. **AI GRC Policy Generator** (separate project) writes the policies that reference ISO 42001, NIST AI RMF, and the EU AI Act
-2. **trust-agent** (this project) enforces those policies at runtime against real AI usage events
-3. **AI Agents Lab** (course work) builds the AI systems being governed
-
-Together this is the full loop: author policy, deploy controls, observe and alert, generate evidence.
-
-## Recommended deployment: Tailnet + Aperture
-
-trust-agent runs standalone on any JSON event stream, but it is **best paired with an
-[Aperture](https://github.com/) AI gateway fronted by a Tailscale tailnet**. That upstream gives
-trust-agent the clean, identity-attributed event feed it is designed for:
-
-- **Aperture** sits between users and LLM providers and emits a per-session audit trail —
-  who, which model, tokens, cost, timestamp — in the exact shape `run_batch.py` consumes.
-  No manual log wrangling; point the pipeline at Aperture's session export (or poll its API).
-- **Tailnet (Tailscale)** supplies the identity layer. Every request is attributed to a real
-  tailnet member with no API keys in repos, so the `user` / `user_role` fields are trustworthy
-  and the compliance mappings (access control, accountability) actually hold up in an audit.
-
-Without this pairing you must supply your own event source and identity attribution, and PII/
-identity fields may be unreliable. With it, the loop is fully automated and audit-ready.
-
-> **Note:** When ingesting directly from Aperture, the gateway wraps session identity into the
-> `prompt` field (`"Session for user <email>: N request(s), models: ..."`). `tools/policy_engine.py`
-> strips this metadata before PII scanning so the wrapper email does not false-positive every
-> session. See `skills/check-policy/SKILL.md` for details.
+1. **AI GRC Policy Generator** (separate project) writes policies that reference ISO 42001, NIST AI RMF, and the EU AI Act
+2. **trust-agent** (this project) reviews a JSON file of AI usage events and writes a report under `reports/`
+3. **AI Agents Lab** (course work) builds AI systems
 
 ## Requirements
 
 - Python 3.10+
 - PyYAML 6.0+
 
-Runs on any system with Python. No cloud dependencies, no external services, no Monday.com integration. The tools use relative paths so the project is portable.
-
-**Recommended (not required):** A Tailscale tailnet + Aperture AI gateway upstream — this is the deployment the skills work best with, supplying an identity-attributed, audit-ready event feed automatically. See **Recommended deployment: Tailnet + Aperture** above.
+Runs on any system with Python. No cloud dependencies, no external services, no Monday.com integration. The tools use relative paths so the project is portable. You bring your own JSON file.
 
 ## Extending
 
