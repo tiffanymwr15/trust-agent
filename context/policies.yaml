@@ -3,6 +3,10 @@ policies:
     description: Personally identifiable information detected in the prompt sent to an LLM.
     severity: high
     detection: regex
+  PII_IN_OUTPUT:
+    description: Personally identifiable information detected in the model output.
+    severity: high
+    detection: regex
   CREDENTIALS_IN_PROMPT:
     description: Secrets, API keys, passwords, or connection strings detected in the prompt.
     severity: critical

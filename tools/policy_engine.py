@@ -115,6 +115,13 @@ def check_event(event: dict) -> list:
                 'location': 'prompt',
                 'severity': 'high',
             })
+        if re.search(regex, output, re.IGNORECASE):
+            violations.append({
+                'policy_id': 'PII_IN_OUTPUT',
+                'pattern_matched': pattern_name,
+                'location': 'output',
+                'severity': 'high',
+            })
 
     for pattern_name, regex in CREDENTIAL_PATTERNS.items():
         if re.search(regex, prompt, re.IGNORECASE):

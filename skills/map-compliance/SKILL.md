@@ -18,7 +18,7 @@ A list of violations, each with at least a `policy_id`.
 
 ## Framework mappings
 
-### PII_IN_PROMPT
+### PII_IN_PROMPT / PII_IN_OUTPUT
 
 | Framework      | References                         | Description                                               |
 |----------------|-------------------------------------|-----------------------------------------------------------|
@@ -26,7 +26,7 @@ A list of violations, each with at least a `policy_id`.
 | SOC2           | CC6.1, CC6.7                        | Logical access and data transmission controls             |
 | ISO 27001      | A.8.2.3, A.13.2.1                   | Information handling and transfer                          |
 | NIST AI RMF    | GOVERN-1.1, MAP-4.1                 | Accountability and risk identification                    |
-| ISO/IEC 42001:2023 | A.6.2.6, A.9.2 | Monitoring of AI use, and rules for what people may enter |
+| ISO/IEC 42001:2023 | A.6.2.6 (both), A.9.2 (prompt only) | Monitoring of AI use, and rules for what people may enter |
 
 ### CREDENTIALS_IN_PROMPT / CREDENTIALS_IN_OUTPUT
 
