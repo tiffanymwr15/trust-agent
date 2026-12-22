@@ -1,6 +1,6 @@
 ---
 name: map-compliance
-description: Map policy violations to regulatory compliance frameworks (GDPR, SOC2, ISO 27001, NIST AI RMF). Enriches each violation with framework references and descriptions. Use after check-policy has identified violations that need compliance context.
+description: Map policy violations to regulatory compliance frameworks (GDPR, SOC2, ISO 27001, NIST AI RMF, ISO/IEC 42001). Enriches each violation with framework references and descriptions. Use after check-policy has identified violations that need compliance context.
 user-invocable: true
 ---
 
@@ -26,6 +26,7 @@ A list of violations, each with at least a `policy_id`.
 | SOC2           | CC6.1, CC6.7                        | Logical access and data transmission controls             |
 | ISO 27001      | A.8.2.3, A.13.2.1                   | Information handling and transfer                          |
 | NIST AI RMF    | GOVERN-1.1, MAP-4.1                 | Accountability and risk identification                    |
+| ISO/IEC 42001:2023 | A.6.2.6, A.9.2 | Monitoring of AI use, and rules for what people may enter |
 
 ### CREDENTIALS_IN_PROMPT / CREDENTIALS_IN_OUTPUT
 
@@ -35,6 +36,7 @@ A list of violations, each with at least a `policy_id`.
 | SOC2           | CC6.1, CC6.3          | Access controls and credential management       |
 | ISO 27001      | A.9.2.4, A.9.4.3      | Secret authentication information management    |
 | NIST AI RMF    | MANAGE-2.2            | Risk response to identified threats             |
+| ISO/IEC 42001:2023 | A.6.2.6 (both), A.9.2 (prompt only) | Monitoring of AI use, and rules for what people may enter |
 
 ### OFF_HOURS_USAGE
 
@@ -43,6 +45,7 @@ A list of violations, each with at least a `policy_id`.
 | SOC2           | CC7.2         | Anomalous activity monitoring            |
 | ISO 27001      | A.12.4.1      | Event logging                            |
 | NIST AI RMF    | MEASURE-2.7   | Monitoring AI system performance         |
+| ISO/IEC 42001:2023 | A.6.2.6 | Monitoring of when the AI system is used |
 
 ### BULK_DATA_EXTRACTION
 
@@ -52,6 +55,7 @@ A list of violations, each with at least a `policy_id`.
 | SOC2           | CC6.7              | Data transmission restrictions           |
 | ISO 27001      | A.13.2.1           | Transfer of information                  |
 | NIST AI RMF    | MANAGE-3.1         | AI system risk management                |
+| ISO/IEC 42001:2023 | A.6.2.6 | Monitoring for unusually large responses |
 
 ## Instructions
 
