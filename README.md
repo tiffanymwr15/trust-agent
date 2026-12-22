@@ -66,6 +66,8 @@ cd trust-agent
 python -m pip install -r requirements.txt
 ```
 
+This installs `tzdata`, which Windows needs for time zones. Off-hours checks use `business_hours.timezone` in `context/policies.yaml`. If that zone cannot be loaded, the run stops with an error instead of counting hours in UTC.
+
 Verify each tool runs standalone:
 
 ```bash
@@ -73,6 +75,13 @@ python tools/policy_engine.py      # prints sample violations
 python tools/risk_scorer.py        # prints sample score + severity
 python tools/compliance_mapper.py  # prints sample framework refs
 python tools/report_builder.py     # prints sample JSON report
+```
+
+Run the tests:
+
+```bash
+python -m pip install pytest
+python -m pytest
 ```
 
 ## Usage
@@ -185,6 +194,7 @@ These are separate projects. They are not one deployed loop.
 
 - Python 3.10+
 - PyYAML 6.0+
+- tzdata
 
 Runs on any system with Python. No cloud dependencies, no external services, no Monday.com integration. The tools use relative paths so the project is portable. You bring your own JSON file.
 

@@ -2,11 +2,7 @@ import yaml
 import os
 import re
 from datetime import datetime, timezone
-
-try:
-    from zoneinfo import ZoneInfo
-except Exception:  # pragma: no cover
-    ZoneInfo = None
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 
 def _business_hours():
@@ -19,14 +15,29 @@ def _business_hours():
     return (
         int(cfg.get('start', 8)),
         int(cfg.get('end', 18)),
-        str(cfg.get('timezone', 'UTC')),
+        str(cfg.get('timezone') or 'UTC'),
     )
+
+
+def _load_zone(tz_name: str) -> ZoneInfo:
+    """Return the named time zone, or raise. Falling back to UTC here would
+    silently miscount OFF_HOURS_USAGE."""
+    try:
+        return ZoneInfo(tz_name)
+    except (ZoneInfoNotFoundError, ValueError, OSError) as exc:
+        raise ValueError(
+            f"Time zone '{tz_name}' could not be loaded. Check "
+            "business_hours.timezone in context/policies.yaml, and run "
+            "'python -m pip install -r requirements.txt' to install tzdata "
+            "(Windows has no built-in time zone data)."
+        ) from exc
 
 
 def _local_hour(timestamp: str, tz_name: str):
     """Parse an ISO-8601 timestamp (UTC, possibly 'Z'/fractional seconds)
     and return (hour_of_day, tz_abbrev) in the configured timezone.
-    Returns (None, None) if it can't be parsed."""
+    Returns (None, None) if it can't be parsed. Raises ValueError if the
+    timezone can't be loaded."""
     if not timestamp:
         return None, None
     ts = timestamp.strip().replace('Z', '+00:00')
@@ -42,12 +53,13 @@ def _local_hour(timestamp: str, tz_name: str):
             return None, None
     if dt.tzinfo is None:
         dt = dt.replace(tzinfo=timezone.utc)
-    if tz_name and tz_name.upper() != 'UTC' and ZoneInfo is not None:
+    if tz_name and tz_name.upper() != 'UTC':
+        zone = _load_zone(tz_name)
         try:
-            local = dt.astimezone(ZoneInfo(tz_name))
+            local = dt.astimezone(zone)
             return local.hour, local.tzname()
-        except Exception:
-            pass  # unknown tz / no tzdata -> fall back to UTC
+        except OverflowError:
+            pass  # placeholder dates like 0001-01-01 can't be shifted
     return dt.astimezone(timezone.utc).hour, 'UTC'
 
 
