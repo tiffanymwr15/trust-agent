@@ -52,7 +52,8 @@ Produce a structured compliance/risk report from a set of events and violations.
 2. Extract `critical_findings` and `high_findings` as full violation records (not just counts).
 3. Generate `recommendations` based on what the data shows:
    - Any critical: "IMMEDIATE: Review and rotate all exposed credentials"
-   - Any high PII: "HIGH PRIORITY: Implement data masking for AI prompts containing PII"
+   - Any PII_IN_PROMPT: "HIGH PRIORITY: Implement data masking for AI prompts containing PII"
+   - Any PII_IN_OUTPUT: "HIGH PRIORITY: Review AI outputs containing PII before they are used or shared"
    - Any BULK_DATA_EXTRACTION: "Review data extraction patterns and enforce DLP controls"
    - Any OFF_HOURS_USAGE: "Audit off-hours AI usage for unauthorized access"
 4. Save the report as JSON to a `reports/` directory with filename `{report_type}_{YYYYMMDD_HHMMSS}.json`.
