@@ -51,9 +51,13 @@ def generate_report(events: list, violations: list, report_type: str = 'daily') 
         report['recommendations'].append(
             'IMMEDIATE: Review and rotate all exposed credentials'
         )
-    if severity_counts['high'] > 0:
+    if policy_counts.get('PII_IN_PROMPT', 0) > 0:
         report['recommendations'].append(
             'HIGH PRIORITY: Implement data masking for AI prompts containing PII'
+        )
+    if policy_counts.get('PII_IN_OUTPUT', 0) > 0:
+        report['recommendations'].append(
+            'HIGH PRIORITY: Review AI outputs containing PII before they are used or shared'
         )
     if policy_counts.get('BULK_DATA_EXTRACTION', 0) > 0:
         report['recommendations'].append(

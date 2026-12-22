@@ -7,6 +7,11 @@ frameworks:
           - "Art. 5 (data minimisation)"
           - "Art. 32 (security of processing)"
         description: Personal data must be minimized and protected.
+      PII_IN_OUTPUT:
+        articles:
+          - "Art. 5 (data minimisation)"
+          - "Art. 32 (security of processing)"
+        description: Personal data must be minimized and protected.
       CREDENTIALS_IN_PROMPT:
         articles:
           - "Art. 32 (security of processing)"
@@ -25,6 +30,11 @@ frameworks:
     name: SOC2
     mappings:
       PII_IN_PROMPT:
+        controls:
+          - "CC6.1"
+          - "CC6.7"
+        description: Logical access and data transmission controls.
+      PII_IN_OUTPUT:
         controls:
           - "CC6.1"
           - "CC6.7"
@@ -56,6 +66,11 @@ frameworks:
           - "A.8.2.3"
           - "A.13.2.1"
         description: Information handling and transfer.
+      PII_IN_OUTPUT:
+        controls:
+          - "A.8.2.3"
+          - "A.13.2.1"
+        description: Information handling and transfer.
       CREDENTIALS_IN_PROMPT:
         controls:
           - "A.9.2.4"
@@ -79,6 +94,11 @@ frameworks:
     name: NIST AI RMF
     mappings:
       PII_IN_PROMPT:
+        functions:
+          - "GOVERN-1.1"
+          - "MAP-4.1"
+        description: Accountability and risk identification.
+      PII_IN_OUTPUT:
         functions:
           - "GOVERN-1.1"
           - "MAP-4.1"
@@ -111,6 +131,10 @@ frameworks:
           - "A.6.2.6"
           - "A.9.2"
         description: Monitoring of AI use, and rules for what people may enter.
+      PII_IN_OUTPUT:
+        controls:
+          - "A.6.2.6"
+        description: Monitoring of what the AI system returns.
       CREDENTIALS_IN_PROMPT:
         controls:
           - "A.6.2.6"

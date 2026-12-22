@@ -8,7 +8,7 @@ Point `run_batch.py` at a JSON file of AI usage events (prompt, output, user, ti
 
 1. **Analyze** the prompt and output for sensitive data (PII, credentials, proprietary, internal, public)
 2. **Classify** risk using weighted factors (data sensitivity, policy relevance, frequency, user role)
-3. **Check policy** with deterministic regex rules (SSN, credit cards, API keys, passwords, connection strings, off-hours usage, bulk data extraction)
+3. **Check policy** with deterministic rules on the prompt and the output (SSN, credit cards, email addresses, phone numbers, API keys, passwords, connection strings, off-hours usage, bulk data extraction)
 4. **Map compliance** against GDPR, SOC2, ISO 27001, NIST AI RMF, and ISO/IEC 42001, then write the JSON report
 
 If a prompt starts with an Aperture session wrapper (`Session for user <email>: ...`), `tools/policy_engine.py` strips that prefix before the regex scan so the wrapper email is not treated as PII.
@@ -203,7 +203,7 @@ Runs on any system with Python. No cloud dependencies, no external services, no 
 
 ## Extending
 
-- **New violation types**: add a regex to `PII_PATTERNS` or `CREDENTIAL_PATTERNS` in `tools/policy_engine.py`, then add a matching entry in `context/compliance_maps.yaml`
+- **New violation types**: add a regex to `PII_PATTERNS` or `CREDENTIAL_PATTERNS` in `tools/policy_engine.py`, then check that its policy ID has an entry in `context/compliance_maps.yaml`. PII patterns apply to both prompts and outputs
 - **New frameworks**: add a `frameworks` entry in `context/compliance_maps.yaml` with your mappings
 - **New severity bands**: edit `context/risk_thresholds.yaml`
 - **New reports**: extend `generate_report` in `tools/report_builder.py`
