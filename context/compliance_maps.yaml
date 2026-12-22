@@ -99,3 +99,32 @@ frameworks:
         functions:
           - "MANAGE-3.1"
         description: AI system risk management.
+
+  # Control IDs and short paraphrases only. The standard's text is not quoted.
+  # A reference means the finding relates to that control. It does not show
+  # that the control is met or broken.
+  iso42001:
+    name: ISO/IEC 42001:2023
+    mappings:
+      PII_IN_PROMPT:
+        controls:
+          - "A.6.2.6"
+          - "A.9.2"
+        description: Monitoring of AI use, and rules for what people may enter.
+      CREDENTIALS_IN_PROMPT:
+        controls:
+          - "A.6.2.6"
+          - "A.9.2"
+        description: Monitoring of AI use, and rules for what people may enter.
+      CREDENTIALS_IN_OUTPUT:
+        controls:
+          - "A.6.2.6"
+        description: Monitoring of what the AI system returns.
+      OFF_HOURS_USAGE:
+        controls:
+          - "A.6.2.6"
+        description: Monitoring of when the AI system is used.
+      BULK_DATA_EXTRACTION:
+        controls:
+          - "A.6.2.6"
+        description: Monitoring for unusually large responses.

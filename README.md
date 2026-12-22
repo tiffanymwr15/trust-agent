@@ -9,7 +9,7 @@ Point `run_batch.py` at a JSON file of AI usage events (prompt, output, user, ti
 1. **Analyze** the prompt and output for sensitive data (PII, credentials, proprietary, internal, public)
 2. **Classify** risk using weighted factors (data sensitivity, policy relevance, frequency, user role)
 3. **Check policy** with deterministic regex rules (SSN, credit cards, API keys, passwords, connection strings, off-hours usage, bulk data extraction)
-4. **Map compliance** against GDPR, SOC2, ISO 27001, and NIST AI RMF, then write the JSON report
+4. **Map compliance** against GDPR, SOC2, ISO 27001, NIST AI RMF, and ISO/IEC 42001, then write the JSON report
 
 If a prompt starts with an Aperture session wrapper (`Session for user <email>: ...`), `tools/policy_engine.py` strips that prefix before the regex scan so the wrapper email is not treated as PII.
 
@@ -27,7 +27,7 @@ trust-agent reviews a file of those events and writes a report a reviewer can op
 |---|---|
 | `tools/policy_engine.py` | Regex-based violation detection |
 | `tools/risk_scorer.py` | Weighted severity scoring |
-| `tools/compliance_mapper.py` | Framework enrichment (GDPR, SOC2, ISO 27001, NIST AI RMF) |
+| `tools/compliance_mapper.py` | Framework enrichment (GDPR, SOC2, ISO 27001, NIST AI RMF, ISO/IEC 42001) |
 | `tools/report_builder.py` | Daily, weekly, and monthly JSON reports |
 
 ### Configuration (YAML)
@@ -141,9 +141,9 @@ Per-event console output shows every violation with its severity, the pattern th
 ```
 [evt-005] eve@example.com (contractor)
   [CRITICAL] CREDENTIALS_IN_PROMPT (api_key)
-    frameworks: gdpr, soc2, iso27001, nist_ai_rmf
+    frameworks: gdpr, soc2, iso27001, nist_ai_rmf, iso42001
   [LOW] OFF_HOURS_USAGE (Usage at hour 22:00 UTC)
-    frameworks: soc2, iso27001, nist_ai_rmf
+    frameworks: soc2, iso27001, nist_ai_rmf, iso42001
 ```
 
 The saved JSON report (`reports/<type>_<timestamp>.json`) contains:
@@ -167,7 +167,7 @@ Install the bundled skills into your user skills directory (see the **Companion 
 
 ## Compliance framework coverage
 
-Every mapped policy violation returns references across four frameworks:
+Mapped policy violations return references from up to five frameworks:
 
 | Framework | Coverage |
 |---|---|
@@ -175,6 +175,9 @@ Every mapped policy violation returns references across four frameworks:
 | SOC2 | CC6.1, CC6.3, CC6.7, CC7.2 |
 | ISO 27001 | A.8.2.3, A.9.2.4, A.9.4.3, A.12.4.1, A.13.2.1 |
 | NIST AI RMF | GOVERN-1.1, MAP-4.1, MANAGE-2.2, MANAGE-3.1, MEASURE-2.7 |
+| ISO/IEC 42001:2023 | A.6.2.6, A.9.2 |
+
+A reference means the finding relates to that item. It does not show that a requirement is met or broken.
 
 Extend by adding entries to `context/compliance_maps.yaml`. No code change required.
 
@@ -207,7 +210,7 @@ Runs on any system with Python. No cloud dependencies, no external services, no 
 
 ## Status
 
-v1.0. Smoke-tested against a five-event sample batch covering credentials in prompts, PII in prompts, off-hours usage, bulk data extraction, and an external contractor exposure case. All four frameworks mapped. All conditional recommendations fire correctly.
+v1.0. Smoke-tested against a five-event sample batch covering credentials in prompts, PII in prompts, off-hours usage, bulk data extraction, and an external contractor exposure case. All five frameworks mapped. All conditional recommendations fire correctly.
 
 ## License
 
