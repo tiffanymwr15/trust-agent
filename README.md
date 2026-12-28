@@ -19,6 +19,16 @@ Most GRC engineering focuses on infrastructure controls: cloud posture, IAM, net
 
 trust-agent reviews a file of those events and writes a report a reviewer can open. It does not watch a live session, and it does not enforce a policy on its own.
 
+## How I used AI and what I verified
+
+I used Claude Code as a coding partner on parts of the Python pipeline, companion skills, and documentation (`Co-Authored-By: Claude` commits in git history). I scoped the requirements, reviewed the diffs, and merged changes through pull requests.
+
+What I verified myself:
+- [Ran `python run_batch.py sample_data/events.json` and inspected the JSON report under `reports/`]
+- [Checked the regex patterns, weighted risk thresholds, and framework mappings in `context/` against synthetic test events]
+- [Edited the README and claims so the project is described accurately as a batch file reviewer, not a live monitor]
+- [Add any specific finding, false positive, or overclaim you caught and fixed]
+
 ## Architecture
 
 ### Tools (Python)
