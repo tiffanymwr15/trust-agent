@@ -27,7 +27,7 @@ What I verified myself:
 - [Ran `python run_batch.py sample_data/events.json` and inspected the JSON report under `reports/`]
 - [Checked the regex patterns, weighted risk thresholds, and framework mappings in `context/` against synthetic test events]
 - [Edited the README and claims so the project is described accurately as a batch file reviewer, not a live monitor]
-- [Add any specific finding, false positive, or overclaim you caught and fixed]
+- [I continuously debugged the outputs. Example: It was identifying the username as a PII exposure, which was incorrect and needed to be remediated to prevent false positives. ]
 
 ## Architecture
 
